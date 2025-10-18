@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Recommendation</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    
+    <style>
+        body {
+            margin: 0; 
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Simplified background property */
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') no-repeat center fixed;
+            background-size: cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column; 
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            /* Flex properties moved to body, so we use flex-grow */
+            flex-grow: 1; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .navbar-custom {
+            background-color: rgba(0, 0, 0, 0.7) !important;
+            backdrop-filter: blur(10px);
+            position: fixed; /* Changed from absolute */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            color: #28a745 !important;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 56px; 
+        }
+
+        .form-control {
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background-color: #28a745;
+            border: none;
+            transition: background-color 0.3s;
+        } 
+
+        .btn-primary:hover {
+            background-color: #218838;
+        }
+        
+        h1 {
+            font-weight: bold;
+            text-align: center;
+            color: #220477;
+            margin-bottom: 40px;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <a class="navbar-brand" href="/">Recipe Recommendation System</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+                
+                {% if 'user_id' in session %}
+                    <li class="nav-item">
+                        <span class="nav-link" style="color: #ccc;">Hello, {{ session['username'] }}</span> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="overlay">
+        <div class="form-container">
+            <h1>Recipe Recommendation System</h1>
+            <form action="{{ url_for('recommend') }}" method="post">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="calories">Calories</label>
+                        <input type="number" class="form-control" id="calories" name="calories" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="fat">Fat</label>
+                        <input type="number" class="form-control" id="fat" name="fat" step="any" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="carbohydrates">Carbohydrates</label>
+                        <input type="number" class="form-control" id="carbohydrates" name="carbohydrates" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="protein">Protein</label>
+                        <input type="number" class="form-control" id="protein" name="protein" step="any" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="cholesterol">Cholesterol</label>
+                        <input type="number" class="form-control" id="cholesterol" name="cholesterol" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="sodium">Sodium</label>
+                        <input type="number" class="form-control" id="sodium" name="sodium" step="any" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fiber">Fiber</label>
+                    <input type="number" class="form-control" id="fiber" name="fiber" step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="ingredients">Ingredients (e.g., onion, basil, salt)</label>
+                    <input type="text" class="form-control" id="ingredients" name="ingredients" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Get Recommendations</button>
+                
+                {% if 'user_id' in session %}
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger float-right">Logout</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+
+    {% include 'footer.html' %}
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

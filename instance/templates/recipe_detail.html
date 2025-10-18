@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ recipe.recipe_name }}</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 0px;
+        }
+        .overlay {
+           
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+        .recipe-container {
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .back-link {
+            margin-top: 20px;
+            display: block;
+        }
+        .btn-btn-primary-mb-3 {
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="recipe-container">
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Home</a>
+        <h1>{{ recipe.recipe_name }}</h1>
+        <img src="{{ recipe.image_url }}" alt="Recipe Image">
+
+        <h3>Full Ingredients</h3>
+        <p>{{ recipe.ingredients_list }}</p>
+
+        <div class="nutrition-info">
+            <h3>Nutrition Information:</h3>
+            <ul>
+                <li><strong>Calories:</strong> {{ recipe.calories }} kcal</li>
+                <li><strong>Fat:</strong> {{ recipe.fat }} g</li>
+                <li><strong>Protein:</strong> {{ recipe.protein }} g</li>
+                <li><strong>Carbohydrates:</strong> {{ recipe.carbs }} g</li>
+                <li><strong>Fiber:</strong> {{ recipe.fiber }} g</li>
+                <li><strong>Cholesterol:</strong> {{ recipe.cholesterol }} mg</li>
+                <li><strong>Sodium:</strong> {{ recipe.sodium }} mg</li>
+            </ul>
+        </div>
+        <a href="{{ url_for('recommend') }}" class="btn-btn-primary-mb-3"> ← Back to Recipes</a>
+        </div>
+    </div>
+    
+   {% include 'footer.html' %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js"></script>
+
+</body>
+</html>
+
